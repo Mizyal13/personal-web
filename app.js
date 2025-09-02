@@ -11,6 +11,7 @@ import fs from "fs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const router = express.Router();
 
 const db = new Pool({
   user: "postgres",
@@ -30,6 +31,7 @@ app.use(express.json());
 app.use(express.static("public"));
 app.use("/assets", express.static("src/assets"));
 app.use(express.urlencoded({ extended: false }));
+app.use("/final", router);
 
 app.use(
   session({
